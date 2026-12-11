@@ -598,6 +598,29 @@ exports.makeBird = (type, name = -1, options = {}) => {
             }
         }));
     }
+	if (options.contestant) {
+        shootyBois.push(...exports.weaponMirror([{
+                POSITION: {
+                    LENGTH: 14,
+                    WIDTH: 8,
+                    ANGLE: 90
+                }
+            },
+            {
+                POSITION: {
+                    LENGTH: 4,
+                    WIDTH: 8,
+                    ASPECT: 1.7,
+                    X: 14,
+                    ANGLE: 90
+                },
+                PROPERTIES: {
+                    SHOOT_SETTINGS: exports.combineStats([g.trap]),
+                    TYPE: "trap",
+                    LABEL: "Arm"
+                }
+            }]));
+    }
     if (options.fighter) {
         shootyBois.push(...exports.weaponMirror({
             POSITION: {
