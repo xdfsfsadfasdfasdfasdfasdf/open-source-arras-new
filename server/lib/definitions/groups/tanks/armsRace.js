@@ -358,12 +358,12 @@ for (let i = 0; i < hybridTanksT3.length; i++) {
 };
 
 const birdTanksT3 = [
-//   Base Tank      Bird        Fighter     Booster      Bomber        Surfer
-    ["assassin",   "Falcon",    "Sparrow",  "Merlin",    "Kite",       "Caracara"],
-    ["pounder",    "Eagle",     "Griffin",  "Raptor",    "Bateleur",   "Condor"],
-	["pen",        "Cockatiel", "Cockatoo", "Galah",     "Katala",     "Parrot"],
-	["tripleShot", "Defect",    "Mangle",   "Loon",      "Lapse",      "Klutz"],
-	["sprayer",    "Phoenix",   "Garuda",   "Vermilion", "Yatagarasu", "Valravn"],
+//   Base Tank      Bird        Fighter     Booster      Bomber        Surfer      Contestant
+    ["assassin",   "Falcon",    "Sparrow",  "Merlin",    "Kite",       "Caracara", "Amur"],
+    ["pounder",    "Eagle",     "Griffin",  "Raptor",    "Bateleur",   "Condor",   "Verreaux"],
+	["pen",        "Cockatiel", "Cockatoo", "Galah",     "Katala",     "Parrot",   "Macaw"],
+	["tripleShot", "Defect",    "Mangle",   "Loon",      "Lapse",      "Klutz",    "Struggler"],
+	["sprayer",    "Phoenix",   "Garuda",   "Vermilion", "Yatagarasu", "Valravn",  "Mockingjay"],
     [{
 		PARENT: "genericTank",
 		DANGER: 6,
@@ -405,26 +405,28 @@ const birdTanksT3 = [
 				}
 			}
 		]
-	}, "Vulture", "Himalayan", "Ruppel", "Marabou", "Shikra"], // NOTE: SHIKRA IS NOT ADDED IN CLASS TREE DW :P
+	}, "Vulture", "Himalayan", "Ruppel", "Marabou", "Old Shikra", "Shikra"], // NOTE: OLD SHIKRA IS NOT ADDED IN CLASS TREE DW :P
 	
 
 ];
 for (let i = 0; i < birdTanksT3.length; i++) {
-    const [type, bird, fighter, booster, bomber, surfer] = birdTanksT3[i];
+    const [type, bird, fighter, booster, bomber, surfer, contestant] = birdTanksT3[i];
 
-    const typeBird    = typeify(bird);
-    const typeFighter = typeify(fighter);
-    const typeBooster = typeify(booster);
-    const typeBomber  = typeify(bomber);
-    const typeSurfer  = typeify(surfer);
+    const typeBird        = typeify(bird);
+    const typeFighter     = typeify(fighter);
+    const typeBooster     = typeify(booster);
+    const typeBomber      = typeify(bomber);
+    const typeSurfer      = typeify(surfer);
+    const typeContestant  = typeify(contestant);
 
     const birdAlreadyDefined = !!Class[typeBird];
 
-    if (!Class[typeBird])    Class[typeBird]    = makeBird(type, bird);
-    if (!Class[typeFighter]) Class[typeFighter] = makeBird(type, fighter, { fighter: true }); 
-    if (!Class[typeBooster]) Class[typeBooster] = makeBird(type, booster, { super:   true }); 
-    if (!Class[typeBomber])  Class[typeBomber]  = makeBird(type, bomber,  { bomber:  true }); 
-    if (!Class[typeSurfer])  Class[typeSurfer]  = makeBird(type, surfer,  { surfer:  true }); 
+    if (!Class[typeBird])        Class[typeBird]        = makeBird(type, bird);
+    if (!Class[typeFighter])     Class[typeFighter]     = makeBird(type, fighter,    { fighter:     true }); 
+    if (!Class[typeBooster])     Class[typeBooster]     = makeBird(type, booster,    { super:       true }); 
+    if (!Class[typeBomber])      Class[typeBomber]      = makeBird(type, bomber,     { bomber:      true }); 
+    if (!Class[typeSurfer])      Class[typeSurfer]      = makeBird(type, surfer,     { surfer:      true }); 
+    if (!Class[typeContestant])  Class[typeContestant]  = makeBird(type, contestant, { contestant:  true }); 
 
 };
 Class.autoAuto3.UPGRADES_TIER_4.push(...["Auto5", "Mega3", "Auto4", "Banshee", "Sniper3", "Crowbar", "Combo"].map(x => `auto${x}`));
@@ -5838,57 +5840,6 @@ Class.raider = makeBomber('bushwhacker', "Raider", { renderBehind: true });
 Class.dh98 = makeBomber('gunnerTrapper', "DH.98");
 Class.whizzer = makeBomber('peashooter', "Whizzer");
 
-Class.kite = makeBird('assassin', "Kite", { bomber: true });
-Class.bateleur = makeBird('eagle', "Bateleur", { bomber: true });
-Class.marabou = makeBird({
-	PARENT: "genericTank",
-    DANGER: 8,
-    BODY: Class.marksman.BODY,
-	GUNS: [
-        {
-            POSITION: {
-                LENGTH: 22,
-                WIDTH: 7,
-                ASPECT: -1.5
-            },
-            PROPERTIES: {
-                SHOOT_SETTINGS: combineStats([g.basic, g.minigun]),
-                TYPE: "bullet"
-            }
-        },
-        {
-            POSITION: {
-                LENGTH: 20,
-                WIDTH: 7.5,
-                ASPECT: -1.5,
-                DELAY: 1 / 3
-            },
-            PROPERTIES: {
-                SHOOT_SETTINGS: combineStats([g.basic, g.minigun, {size: 7 / 7.5}]),
-                TYPE: "bullet"
-            }
-        },
-        {
-            POSITION: {
-                LENGTH: 18,
-                WIDTH: 8,
-                ASPECT: -1.5,
-                DELAY: 2 / 3
-            },
-            PROPERTIES: {
-                SHOOT_SETTINGS: combineStats([g.basic, g.minigun, {size: 7 / 8}]),
-                TYPE: "bullet"
-            }
-        }
-    ]	
-}, "Marabou", { bomber: true });
-Class.katala = makeBird('pen', "Katala", { bomber: true });
-Class.lapse = makeBird('tripleShot', "Lapse", { bomber: true });
-Class.yatagarasu = makeBird('sprayer', "Yatagarasu", { bomber: true });
-
-// B 17 is tri trap guard bomber
-// Fleeter is quad angle bomber
-// Underminer is doper hybrid bomber
 Class.assaulter = {
     PARENT: 'genericTank',
     LABEL: "Assaulter",
@@ -6006,7 +5957,7 @@ Class.b17 = {
             POSITION: {
                 LENGTH: 13,
                 WIDTH: 8,
-                ANGLE: 130
+                ANGLE: 90
             }
         },
         {
@@ -6015,7 +5966,7 @@ Class.b17 = {
                 WIDTH: 8,
                 ASPECT: 1.7,
                 X: 11,
-                ANGLE: 130,
+                ANGLE: 90,
             },
             PROPERTIES: {
                 SHOOT_SETTINGS: combineStats([g.trap]),
